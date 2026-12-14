@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riddhika Ecommerce Store</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">R</span><span>Riddhika <small>Ecommerce Store</small></span></a><a class="pill" href="#products">Shop Now / खरीदें</a></header>
+<main>
+<section class="hero"><div><p class="eyebrow">WELCOME • स्वागत है</p><h1>Everyday shopping,<br><em>made simple.</em></h1><p class="lead">Discover useful products at Riddhika Ecommerce Store. आसान ऑनलाइन शॉपिंग, भरोसे के साथ।</p><a class="cta" href="#products">Explore Products / प्रोडक्ट देखें <b>→</b></a></div><div class="hero-art"><div class="sun"></div><div class="bag">R</div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="art-note">A little joy<br>in every order</span></div></section>
+<section class="section" id="products"><div class="section-head"><div><p class="eyebrow">OUR COLLECTION</p><h2>Featured products <span>प्रोडक्ट्स</span></h2></div><p>Choose a product to see its details.</p></div><div class="grid" id="product-grid"></div></section>
+<section class="trust"><div><b>Secure checkout</b><span>सुरक्षित ऑनलाइन भुगतान</span></div><div><b>7–10 day delivery</b><span>अनुमानित डिलीवरी</span></div><div><b>Order updates</b><span>ऑर्डर की जानकारी</span></div></section>
+</main><footer>© <span id="year"></span> Riddhika Ecommerce Store · Made for easy shopping</footer>
+<script src="products.js"></script><script>
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('product-grid').innerHTML=PRODUCTS.map(p=>`<a class="product-card" href="product.html?id=${encodeURIComponent(p.id)}"><div class="product-image">${p.image ? `<img src="${p.image}" alt="${p.name}">` : `<span>PRODUCT IMAGE</span>`}</div><div class="product-info"><div><h3>${p.name}</h3><p>${p.short}</p></div><strong>${p.priceLabel}</strong></div><span class="view">${p.price > 0 ? "View product / देखें →" : "Coming soon / जल्द आ रहा है"}</span></a>`).join('');
+</script></body></html>
